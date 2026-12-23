@@ -1,0 +1,9 @@
+# dependencies and local tooling
+node_modules/
+.pnpm-store/
+*.log
+
+# local verification artifacts / OS files
+.DS_Store
+docs/
+screenshots/

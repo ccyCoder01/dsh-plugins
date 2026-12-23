@@ -1,0 +1,4 @@
+# After an assistant turn completes, predict the user's likely next message.
+- insert:
+    - id: composer-predictions
+      name: '@local/dsh-composer-predictions'

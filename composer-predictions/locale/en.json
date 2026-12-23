@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Composer predictions",
+    "description": "After an assistant reply completes, shows a muted prediction of the user's likely next message inside the empty composer. Press Tab to turn it into an editable draft; it is never sent automatically. Can be turned off in Settings → General → Interaction and shortcuts."
+  }
+}

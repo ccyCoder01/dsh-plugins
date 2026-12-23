@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Delete session",
+    "description": "Adds Delete session to a session's more menu. After confirmation it recursively deletes the session and all descendants and clears derived data such as the search index and projection cache. Attachments and workspace files stay. Blocked while a turn is unfinished, or a managed worktree has uncommitted changes or unpushed commits."
+  }
+}

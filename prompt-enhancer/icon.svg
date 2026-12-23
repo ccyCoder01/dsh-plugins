@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="dsh-pe-star" x1="7" y1="4" x2="28" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7c6cff"/>
+      <stop offset="1" stop-color="#2db7e8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#dsh-pe-star)" d="M16.7 3.5c1 7.6 5.9 12.5 13.5 13.5-7.6 1-12.5 5.9-13.5 13.5-1-7.6-5.9-12.5-13.5-13.5 7.6-1 12.5-5.9 13.5-13.5Z"/>
+  <path fill="#43b6e6" d="M28.4 21.8c.4 3 2.4 5 5.4 5.4-3 .4-5 2.4-5.4 5.4-.4-3-2.4-5-5.4-5.4 3-.4 5-2.4 5.4-5.4Z"/>
+</svg>
