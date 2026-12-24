@@ -12,7 +12,7 @@ Do not install this repository root directly; each of the three subdirectories i
 
 ## 兼容性
 
-当前针对 **DeepSeek Harness Desktop 0.3.0-rc.4** 编写；三个包的 `engines.dsh` 都是 `^0.3.0-rc.4`。DSH 版本过新或过旧时，先确认 API 是否兼容。
+与 **DeepSeek Harness Desktop 0.3.0-rc.4 / 0.3.0-rc.5** 兼容；三个包的 `engines.dsh` 都是 `^0.3.0-rc.4`。从 rc.4 升级到 rc.5 后，Host 插件会额外注入 `webServer`，以满足新的 Connection RPC 通道要求。
 
 ## 安装（本地目录）
 

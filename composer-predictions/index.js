@@ -7,7 +7,7 @@
  * asks the session's current model for the user's likely next message, and
  * returns at most 100 characters. No prediction is persisted.
  */
-export const inject = ['llm', 'connection']
+export const inject = ['llm', 'connection', 'webServer']
 
 const CHANNEL = '/composer-predictions'
 const TIMEOUT_MS = 20_000

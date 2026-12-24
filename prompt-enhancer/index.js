@@ -13,7 +13,7 @@ import { basename } from 'node:path'
 
 const execFileAsync = promisify(execFile)
 
-export const inject = ['llm', 'connection']
+export const inject = ['llm', 'connection', 'webServer']
 
 const CHANNEL = '/prompt-enhancer'
 const TIMEOUT_MS = 60_000

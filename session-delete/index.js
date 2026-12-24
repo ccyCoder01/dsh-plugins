@@ -15,6 +15,7 @@ const execFileAsync = promisify(execFile)
 
 export const inject = [
   'connection',
+  'webServer',
   'sessions',
   'agents',
   'sessionQuery',
