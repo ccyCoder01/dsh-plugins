@@ -261,14 +261,6 @@ window.__ModuleLoader__.load({
               state.bump()
               return
             }
-            const facade = facadeFor(sessionId)
-            if (facade !== null) {
-              const input = facade.state.getSnapshot()
-              if (input.draft !== '' || input.attachmentIds.length > 0 || input.phase !== 'plain') {
-                state.bump()
-                return
-              }
-            }
             state.text = text
             state.bump()
           } catch {
@@ -342,8 +334,10 @@ window.__ModuleLoader__.load({
         }, [sessionId])
 
         useEffect(() => {
-          if (draft !== '' || attachmentCount > 0 || phase !== 'plain') clearPrediction(sessionId)
-        }, [draft, attachmentCount, phase, sessionId])
+          // Typing only hides the suggestion; it stays available if the user
+          // clears the draft. Starting to submit a message ends that turn.
+          if (phase === 'sending' || phase === 'submitting') clearPrediction(sessionId)
+        }, [phase, sessionId])
 
         useLayoutEffect(() => {
           const ghost = ghostRef.current

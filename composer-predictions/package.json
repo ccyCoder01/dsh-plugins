@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-composer-predictions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Composer predictions: suggests the user's likely next message after a completed assistant reply.",
   "type": "module",

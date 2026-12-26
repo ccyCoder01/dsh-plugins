@@ -43,7 +43,7 @@ Do not install this repository root directly; each of the three subdirectories i
 
 ### Composer Predictions
 
-Assistant 正常完成一轮回复后，如果输入框为空，会显示一条最多 100 字、灰显的下一步用户消息。按 `Tab` 转为可编辑草稿，不会自动发送。可在「设置 → 通用设置 → 交互与快捷键 → 显示输入预测」关闭，默认开启。详见 [`composer-predictions/README.md`](composer-predictions/README.md)。
+Assistant 正常完成一轮回复后，如果输入框为空，会显示一条最多 100 字、灰显的下一步用户消息。按 `Tab` 转为可编辑草稿，不会自动发送。输入时建议只临时隐藏，清空输入框后恢复；发送消息后丢弃。可在「设置 → 通用设置 → 交互与快捷键 → 显示输入预测」关闭，默认开启。详见 [`composer-predictions/README.md`](composer-predictions/README.md)。
 
 ## 数据与费用
 
