@@ -6,9 +6,9 @@ Do not install this repository root directly; each of the three subdirectories i
 
 | npm 包 | 目录 | 用途 |
 |---|---|---|
-| `@ccycoder01/dsh-prompt-enhancer` | [`prompt-enhancer/`](prompt-enhancer/) | 在输入框里增强 coding 提示词；使用当前会话模型做一次辅助调用。 |
-| `@ccycoder01/dsh-session-delete` | [`session-delete/`](session-delete/) | 在会话「更多」菜单中永久删除会话及其有记录的后代，并清理派生数据。 |
-| `@ccycoder01/dsh-composer-predictions` | [`composer-predictions/`](composer-predictions/) | Assistant 完成回复后，在空输入框中灰显预测下一条用户消息；`Tab` 接受为可编辑草稿。 |
+| `@zhaofushuang/dsh-prompt-enhancer` | [`prompt-enhancer/`](prompt-enhancer/) | 在输入框里增强 coding 提示词；使用当前会话模型做一次辅助调用。 |
+| `@zhaofushuang/dsh-session-delete` | [`session-delete/`](session-delete/) | 在会话「更多」菜单中永久删除会话及其有记录的后代，并清理派生数据。 |
+| `@zhaofushuang/dsh-composer-predictions` | [`composer-predictions/`](composer-predictions/) | Assistant 完成回复后，在空输入框中灰显预测下一条用户消息；`Tab` 接受为可编辑草稿。 |
 
 ## 兼容性
 
@@ -18,9 +18,9 @@ Do not install this repository root directly; each of the three subdirectories i
 
 在 DSH Desktop 中打开「插件」→「添加插件」→「安装第三方插件」，按需输入下面的包名，每个包单独安装并启用：
 
-- `@ccycoder01/dsh-prompt-enhancer`
-- `@ccycoder01/dsh-session-delete`
-- `@ccycoder01/dsh-composer-predictions`
+- `@zhaofushuang/dsh-prompt-enhancer`
+- `@zhaofushuang/dsh-session-delete`
+- `@zhaofushuang/dsh-composer-predictions`
 
 以后有新版本时，打开「插件」页会检查已安装的 registry bundle；出现蓝色更新提示后，在插件详情里点 **Update to x.y.z** 即可，不需要再 `git pull` 或重装。如果之前已经从本地目录安装过 `@local/...` 旧包，请先在「插件」页移除旧 bundle，再安装 npm 包，避免两者并存。
 

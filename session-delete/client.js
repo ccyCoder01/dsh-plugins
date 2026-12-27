@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@ccycoder01/dsh-session-delete',
+  id: '@zhaofushuang/dsh-session-delete',
   factory(require) {
     const React = require('react')
     const h = React.createElement
