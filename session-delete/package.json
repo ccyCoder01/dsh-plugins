@@ -1,11 +1,11 @@
 {
   "name": "@local/dsh-session-delete",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Permanently delete DSH sessions, their descendants and derived data.",
   "type": "module",
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-rc.1"
   },
   "exports": {
     ".": "./index.js",

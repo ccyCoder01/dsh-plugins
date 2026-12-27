@@ -2,6 +2,8 @@
 
 给 DeepSeek Harness 输入框加一个 WorkBuddy 风格的 coding 提示词增强按钮（v1，自用）。
 
+兼容：DeepSeek Harness Desktop 0.4.0-rc.1。
+
 ## 怎么用
 
 1. 在输入框写下 coding 提示词草稿。

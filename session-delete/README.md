@@ -2,6 +2,8 @@
 
 会话行「更多」菜单中的删除入口：一次删除一条会话及其 DSH 有记录的递归后代会话。确认后彻底删除，无回收站。
 
+兼容：DeepSeek Harness Desktop 0.4.0-rc.1。
+
 ## 使用
 
 1. 在会话行点击「…」。
@@ -41,7 +43,7 @@
 
 ## 开发与安装
 
-- 包名：`@local/dsh-session-delete@0.1.0`。
+- 包名：`@local/dsh-session-delete@0.1.1`。
 - 目录：`session-delete/`；Host 在 `index.js`，Client 在 `client.js`，组合补丁在 `cordis.patch.yml`。
 - 安装（已执行）：`plugin_manager install_bundle`，目标为这个目录的绝对路径。之后用
   `plugin_manager set_plugin target=include:session-delete enabled=true` 重新加载 Host 侧改动；Client 侧改动刷新页面即可。
