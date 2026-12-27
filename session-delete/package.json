@@ -1,8 +1,28 @@
 {
-  "name": "@local/dsh-session-delete",
+  "name": "@ccycoder01/dsh-session-delete",
   "version": "0.1.1",
-  "private": true,
+  "author": "ccyCoder01",
+  "license": "MIT",
   "description": "Permanently delete DSH sessions, their descendants and derived data.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "session-management",
+    "session-delete"
+  ],
+  "homepage": "https://github.com/ccyCoder01/dsh-plugins/tree/main/session-delete#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ccyCoder01/dsh-plugins.git",
+    "directory": "session-delete"
+  },
+  "bugs": {
+    "url": "https://github.com/ccyCoder01/dsh-plugins/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "engines": {
     "dsh": "^0.4.0-rc.1"
@@ -19,7 +39,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "dsh": {
     "bundle": {

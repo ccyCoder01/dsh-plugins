@@ -43,7 +43,7 @@
 
 ## 开发与安装
 
-- 包名：`@local/dsh-session-delete@0.1.1`。
+- 包名：`@ccycoder01/dsh-session-delete@0.1.1`。
 - 目录：`session-delete/`；Host 在 `index.js`，Client 在 `client.js`，组合补丁在 `cordis.patch.yml`。
 - 安装（已执行）：`plugin_manager install_bundle`，目标为这个目录的绝对路径。之后用
   `plugin_manager set_plugin target=include:session-delete enabled=true` 重新加载 Host 侧改动；Client 侧改动刷新页面即可。
@@ -57,4 +57,3 @@
 - 一次用测试 session 的 RPC 直接删除后，列表曾残留旧行直到刷新；后续按 UI 路径重复多次均立刻消失，未再复现。
 - 「搜索索引」「worktree」在本机 profile 中均未启用；见上面已知边界。
 - 菜单图标复验：正常态与其它条目同为 14×14、图标左边缘 24px、gap 6px、文字左边缘 44px；`danger` 使图标与文字同为 error 色（`rgb(242, 90, 90)`）。禁用态沿用原生 `disabled` 行的 `opacity: .4`，与同菜单禁用项一致。关闭菜单后重新打开、再切换普通/运行中会话打开，均无异常；点删除仍打开原确认框，取消后可正常关闭菜单。
-

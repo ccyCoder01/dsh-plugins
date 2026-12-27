@@ -1,4 +1,4 @@
 # Permanently delete sessions with their descendants and derived data.
 - insert:
     - id: session-delete
-      name: '@local/dsh-session-delete'
+      name: '@ccycoder01/dsh-session-delete'

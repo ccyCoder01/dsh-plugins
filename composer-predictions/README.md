@@ -1,6 +1,6 @@
 # 输入框预测（Composer Predictions）
 
-本地 DSH Desktop 插件 `@local/dsh-composer-predictions@0.1.2`，兼容 DeepSeek Harness Desktop 0.4.0-rc.1。在 Assistant 正常完成一轮回复后，于空输入框内以灰显 Ghost Text 预测用户接下来可能发送的一条完整消息。
+DSH Desktop 插件 `@ccycoder01/dsh-composer-predictions@0.1.2`，兼容 DeepSeek Harness Desktop 0.4.0-rc.1。在 Assistant 正常完成一轮回复后，于空输入框内以灰显 Ghost Text 预测用户接下来可能发送的一条完整消息。
 
 ## 使用
 

@@ -1,8 +1,27 @@
 {
-  "name": "@local/dsh-prompt-enhancer",
+  "name": "@ccycoder01/dsh-prompt-enhancer",
   "version": "0.1.1",
-  "private": true,
+  "author": "ccyCoder01",
+  "license": "MIT",
   "description": "A context-aware coding prompt enhancer for the DeepSeek Harness composer.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "prompt-enhancer"
+  ],
+  "homepage": "https://github.com/ccyCoder01/dsh-plugins/tree/main/prompt-enhancer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ccyCoder01/dsh-plugins.git",
+    "directory": "prompt-enhancer"
+  },
+  "bugs": {
+    "url": "https://github.com/ccyCoder01/dsh-plugins/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "engines": {
     "dsh": "^0.4.0-rc.1"
@@ -19,7 +38,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "README.md",
-    "icon.svg"
+    "icon.svg",
+    "LICENSE"
   ],
   "dsh": {
     "bundle": {

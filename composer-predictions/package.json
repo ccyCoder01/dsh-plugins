@@ -1,8 +1,28 @@
 {
-  "name": "@local/dsh-composer-predictions",
+  "name": "@ccycoder01/dsh-composer-predictions",
   "version": "0.1.2",
-  "private": true,
+  "author": "ccyCoder01",
+  "license": "MIT",
   "description": "Composer predictions: suggests the user's likely next message after a completed assistant reply.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "composer",
+    "predictions"
+  ],
+  "homepage": "https://github.com/ccyCoder01/dsh-plugins/tree/main/composer-predictions#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ccyCoder01/dsh-plugins.git",
+    "directory": "composer-predictions"
+  },
+  "bugs": {
+    "url": "https://github.com/ccyCoder01/dsh-plugins/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "engines": {
     "dsh": "^0.4.0-rc.1"
@@ -19,7 +39,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "dsh": {
     "bundle": {

@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-prompt-enhancer',
+  id: '@ccycoder01/dsh-prompt-enhancer',
   factory(require) {
     const React = require('react')
     const h = React.createElement

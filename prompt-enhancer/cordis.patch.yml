@@ -1,4 +1,4 @@
 # Context-aware coding prompt enhancer for the composer.
 - insert:
     - id: prompt-enhancer
-      name: '@local/dsh-prompt-enhancer'
+      name: '@ccycoder01/dsh-prompt-enhancer'

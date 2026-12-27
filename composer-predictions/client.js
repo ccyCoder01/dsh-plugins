@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-composer-predictions',
+  id: '@ccycoder01/dsh-composer-predictions',
   factory(require) {
     const React = require('react')
     const h = React.createElement

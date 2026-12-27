@@ -2,19 +2,29 @@
 
 Do not install this repository root directly; each of the three subdirectories is a separate DeepSeek Harness (DSH) bundle.
 
-面向 DeepSeek Harness Desktop 的三个本地插件。每个子目录都是一个独立的 DSH bundle（带 `cordis.patch.yml`、Host 入口和可选 Client 插件）。
+面向 DeepSeek Harness Desktop 的三个插件。每个子目录都是一个独立的 npm 包和 DSH bundle（带 `cordis.patch.yml`、Host 入口和可选 Client 插件）。
 
-| 目录 | 用途 |
-|---|---|
-| [`prompt-enhancer/`](prompt-enhancer/) | 在输入框里增强 coding 提示词；使用当前会话模型做一次辅助调用。 |
-| [`session-delete/`](session-delete/) | 在会话「更多」菜单中永久删除会话及其有记录的后代，并清理派生数据。 |
-| [`composer-predictions/`](composer-predictions/) | Assistant 完成回复后，在空输入框中灰显预测下一条用户消息；`Tab` 接受为可编辑草稿。 |
+| npm 包 | 目录 | 用途 |
+|---|---|---|
+| `@ccycoder01/dsh-prompt-enhancer` | [`prompt-enhancer/`](prompt-enhancer/) | 在输入框里增强 coding 提示词；使用当前会话模型做一次辅助调用。 |
+| `@ccycoder01/dsh-session-delete` | [`session-delete/`](session-delete/) | 在会话「更多」菜单中永久删除会话及其有记录的后代，并清理派生数据。 |
+| `@ccycoder01/dsh-composer-predictions` | [`composer-predictions/`](composer-predictions/) | Assistant 完成回复后，在空输入框中灰显预测下一条用户消息；`Tab` 接受为可编辑草稿。 |
 
 ## 兼容性
 
 当前针对 **DeepSeek Harness Desktop 0.4.0-rc.1** 验证；三个包的 `engines.dsh` 都是 `^0.4.0-rc.1`。三个 Host 插件都会注入 `webServer`，以满足 Connection RPC 通道要求。DSH 再次升级后如果版本要求不匹配，请按运行版本更新 `engines.dsh`。
 
-## 安装（本地目录）
+## 安装（npm，推荐）
+
+在 DSH Desktop 中打开「插件」→「添加插件」→「安装第三方插件」，按需输入下面的包名，每个包单独安装并启用：
+
+- `@ccycoder01/dsh-prompt-enhancer`
+- `@ccycoder01/dsh-session-delete`
+- `@ccycoder01/dsh-composer-predictions`
+
+以后有新版本时，打开「插件」页会检查已安装的 registry bundle；出现蓝色更新提示后，在插件详情里点 **Update to x.y.z** 即可，不需要再 `git pull` 或重装。如果之前已经从本地目录安装过 `@local/...` 旧包，请先在「插件」页移除旧 bundle，再安装 npm 包，避免两者并存。
+
+## 从源码安装（开发）
 
 1. Clone 这个仓库：
 
@@ -59,3 +69,15 @@ Assistant 正常完成一轮回复后，如果输入框为空，会显示一条�
 ## License
 
 MIT — 见 [`LICENSE`](LICENSE)。
+
+## 发布（维护者）
+
+三个包已配置 `publishConfig.access = "public"`、`license`、`repository` 和各自的 `LICENSE` 副本。发版前先更新目标包的 `version`，然后确认 npm 已登录：
+
+```bash
+npm login
+npm pack --dry-run        # 在每个插件目录内先检查发布内容
+cd prompt-enhancer && npm publish
+cd ../session-delete && npm publish
+cd ../composer-predictions && npm publish
+```
