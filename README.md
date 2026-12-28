@@ -2,14 +2,14 @@
 
 Do not install this repository root directly; each of the subdirectories is a separate DeepSeek Harness (DSH) bundle.
 
-面向 DeepSeek Harness Desktop 的四个插件。每个子目录都是一个独立的 DSH bundle（带 `cordis.patch.yml`、Host 入口和可选 Client 插件）；已发布的前三个可从 npm 安装。
+面向 DeepSeek Harness Desktop 的四个插件。每个子目录都是一个独立的 DSH bundle（带 `cordis.patch.yml`、Host 入口和可选 Client 插件）；四个插件均已发布到 npm。
 
 | npm 包 | 目录 | 用途 |
 |---|---|---|
 | `@zhaofushuang/dsh-prompt-enhancer` | [`prompt-enhancer/`](prompt-enhancer/) | 在输入框里增强 coding 提示词；使用当前会话模型做一次辅助调用。 |
 | `@zhaofushuang/dsh-session-delete` | [`session-delete/`](session-delete/) | 在会话「更多」菜单中永久删除会话及其有记录的后代，并清理派生数据。 |
 | `@zhaofushuang/dsh-composer-predictions` | [`composer-predictions/`](composer-predictions/) | Assistant 完成回复后，在空输入框中灰显预测下一条用户消息；`Tab` 接受为可编辑草稿。 |
-| `@zhaofushuang/dsh-message-edit`（尚未发布 npm） | [`message-edit/`](message-edit/) | 在已发送的纯文本用户消息下「编辑消息」：从该消息之前重开并自动重发编辑稿，归档原会话。 |
+| `@zhaofushuang/dsh-message-edit` | [`message-edit/`](message-edit/) | 在已发送的纯文本用户消息下「编辑消息」：从该消息之前重开并自动重发编辑稿，归档原会话。 |
 
 ## 兼容性
 
@@ -22,8 +22,7 @@ Do not install this repository root directly; each of the subdirectories is a se
 - `@zhaofushuang/dsh-prompt-enhancer`
 - `@zhaofushuang/dsh-session-delete`
 - `@zhaofushuang/dsh-composer-predictions`
-
-`@zhaofushuang/dsh-message-edit` 尚未发布到 npm，请先按「从源码安装」加载这个新插件。
+- `@zhaofushuang/dsh-message-edit`
 
 以后有新版本时，打开「插件」页会检查已安装的 registry bundle；出现蓝色更新提示后，在插件详情里点 **Update to x.y.z** 即可，不需要再 `git pull` 或重装。如果之前已经从本地目录安装过 `@local/...` 旧包，请先在「插件」页移除旧 bundle，再安装 npm 包，避免两者并存。
 
@@ -80,7 +79,7 @@ MIT — 见 [`LICENSE`](LICENSE)。
 
 ## 发布（维护者）
 
-前三个包已发布到 npm；message-edit 已配置好发布元数据，尚未发布。四个包都配置了 `publishConfig.access = "public"`、`license`、`repository` 和各自的 `LICENSE` 副本。发版前先更新目标包的 `version`，然后确认 npm 已登录：
+四个包均已发布到 npm，并且都配置了 `publishConfig.access = "public"`、`license`、`repository` 和各自的 `LICENSE` 副本。发版前先更新目标包的 `version`，然后确认 npm 已登录：
 
 ```bash
 npm login
