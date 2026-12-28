@@ -1,0 +1,59 @@
+{
+  "name": "@zhaofushuang/dsh-message-edit",
+  "version": "0.1.0",
+  "author": "ccyCoder01",
+  "license": "MIT",
+  "description": "Edit a sent user message: rewind before its Turn in a new Session, automatically send the edited text, and archive the source.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "message-edit",
+    "rewind"
+  ],
+  "homepage": "https://github.com/ccyCoder01/dsh-plugins/tree/main/message-edit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ccyCoder01/dsh-plugins.git",
+    "directory": "message-edit"
+  },
+  "bugs": {
+    "url": "https://github.com/ccyCoder01/dsh-plugins/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}

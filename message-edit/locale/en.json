@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Edit Sent Message",
+    "description": "Adds Edit message to sent text-only user messages. Confirming rewinds to the completed history before that message's Turn, creates a new Session, automatically sends the edited text, and archives the source. A first-turn message creates a new Session in the same workspace."
+  }
+}

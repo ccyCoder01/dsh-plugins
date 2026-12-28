@@ -1,0 +1,4 @@
+# Edit sent user messages by rewinding before that Turn and resending the edited text.
+- insert:
+    - id: message-edit
+      name: '@zhaofushuang/dsh-message-edit'
