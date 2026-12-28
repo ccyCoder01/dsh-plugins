@@ -46,12 +46,22 @@ window.__ModuleLoader__.load({
 
     const CSS = `
 .dsh-me-action {
+  box-sizing: border-box;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 7px;
-  background: transparent; color: var(--dsw-alias-label-secondary);
+  width: calc(28px + var(--dsh-content-font-delta, 0px));
+  height: calc(28px + var(--dsh-content-font-delta, 0px));
+  padding: 6px; border: none; border-radius: var(--dsw-radius-sm);
+  background: transparent; color: var(--dsw-alias-label-tertiary);
   cursor: pointer; flex: none;
 }
-.dsh-me-action:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.dsh-me-action svg {
+  width: calc(15px + var(--dsh-content-font-delta, 0px));
+  height: calc(15px + var(--dsh-content-font-delta, 0px));
+  flex: none;
+}
+@media (hover: hover) {
+  .dsh-me-action:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-secondary); }
+}
 .dsh-me-action:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 1px; }
 .dsh-me-action:disabled { opacity: .4; cursor: default; }
 .dsh-me-overlay {
@@ -208,11 +218,16 @@ window.__ModuleLoader__.load({
       function EditIcon() {
         return h('svg', {
           width: 16, height: 16, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true',
-          stroke: 'currentColor', strokeWidth: 1.25, strokeLinecap: 'round', strokeLinejoin: 'round',
+          stroke: 'currentColor', strokeWidth: 1,
         },
-        h('path', { d: 'M9.8 2.5l3.7 3.7' }),
-        h('path', { d: 'M2.5 13.5l.9-3.2 7.3-7.3 3.8 3.8-7.3 7.3-4.7 1.1z' }),
-        h('path', { d: 'M2.5 13.5l3.8-.9' }))
+        h('path', {
+          vectorEffect: 'non-scaling-stroke',
+          d: 'M8.85596 2.19971H4.19971C3.09514 2.19971 2.19971 3.09514 2.19971 4.19971V11.8003C2.19971 12.9049 3.09514 13.8003 4.19971 13.8003H11.8003C12.9049 13.8003 13.8003 12.9049 13.8003 11.8003V7.89893',
+        }),
+        h('path', {
+          vectorEffect: 'non-scaling-stroke',
+          d: 'M7.7849 8.23878L13.888 2.13574',
+        }))
       }
 
       function EditAction({ sessionId, messageId, useSessions, t: translate }) {
@@ -302,18 +317,17 @@ window.__ModuleLoader__.load({
             onClick: () => { void confirmEdit(text) },
           }, entry.busy ? translate('submitting') : translate('submit'))))
 
-        return h(React.Fragment, null,
-          h('style', null, CSS),
-          h('div', {
-            className: 'dsh-me-overlay',
-            onMouseDown: event => { if (event.target === event.currentTarget) closeDialog() },
-          }, dialog))
+        return h('div', {
+          className: 'dsh-me-overlay',
+          onMouseDown: event => { if (event.target === event.currentTarget) closeDialog() },
+        }, dialog)
       }
 
       function EditOverlay({ t: translate }) {
         const entry = useSyncExternalStore(subscribeDialog, getDialog, getDialog)
-        if (entry === null) return null
-        return h(EditDialog, { key: entry.serial, entry, t: translate })
+        return h(React.Fragment, null,
+          h('style', null, CSS),
+          entry === null ? null : h(EditDialog, { key: entry.serial, entry, t: translate }))
       }
 
       // ---- slots -----------------------------------------------------------
