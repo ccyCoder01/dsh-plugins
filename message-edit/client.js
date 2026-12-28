@@ -53,6 +53,7 @@ window.__ModuleLoader__.load({
   padding: 6px; border: none; border-radius: var(--dsw-radius-sm);
   background: transparent; color: var(--dsw-alias-label-tertiary);
   cursor: pointer; flex: none;
+  margin-left: -4px;
 }
 .dsh-me-action svg {
   width: calc(15px + var(--dsh-content-font-delta, 0px));
@@ -218,15 +219,15 @@ window.__ModuleLoader__.load({
       function EditIcon() {
         return h('svg', {
           width: 16, height: 16, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true',
-          stroke: 'currentColor', strokeWidth: 1,
+          stroke: 'currentColor', strokeWidth: 1, strokeLinecap: 'round', strokeLinejoin: 'round',
         },
         h('path', {
           vectorEffect: 'non-scaling-stroke',
-          d: 'M8.85596 2.19971H4.19971C3.09514 2.19971 2.19971 3.09514 2.19971 4.19971V11.8003C2.19971 12.9049 3.09514 13.8003 4.19971 13.8003H11.8003C12.9049 13.8003 13.8003 12.9049 13.8003 11.8003V7.89893',
+          d: 'M2.2 13.8L3.3 10.55L11.9 1.95C12.66 1.19 13.89 1.19 14.65 1.95C15.41 2.71 15.41 3.94 14.65 4.7L6.05 13.3L2.2 13.8Z',
         }),
         h('path', {
           vectorEffect: 'non-scaling-stroke',
-          d: 'M7.7849 8.23878L13.888 2.13574',
+          d: 'M10.95 2.95L13.65 5.65',
         }))
       }
 
