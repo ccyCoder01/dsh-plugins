@@ -11,14 +11,11 @@ window.__ModuleLoader__.load({
     const zh = {
       action: '编辑消息',
       actionUnavailable: '当前会话正在生成回复，暂不能编辑',
-      dialogTitle: '编辑已发送消息',
-      dialogBodyRewind: '将从这条消息之前的历史重新开始：编辑后的文本会作为新的用户消息自动发送。这条消息之后的消息和回答不会带入新会话；原会话会被归档，可在归档中恢复。',
-      dialogBodyFirst: '这是第一轮消息，没有可继承的更早历史：将新建一个同工作区的会话并自动发送编辑后的文本；原会话会被归档，可在归档中恢复。',
-      dialogNote: '只修改文本，不会回退文件、终端或其他操作。',
+      editorLabel: '编辑消息',
       textareaLabel: '编辑消息内容',
       cancel: '取消',
-      submit: '保存并重新发送',
-      submitting: '正在处理…',
+      submit: '发送',
+      submitting: '正在发送…',
       empty: '内容不能为空。',
       failed: '编辑失败，请重试。',
       runningError: '当前会话正在生成回复，请先等待或停止。',
@@ -29,14 +26,11 @@ window.__ModuleLoader__.load({
     const en = {
       action: 'Edit message',
       actionUnavailable: 'This conversation is still generating a reply',
-      dialogTitle: 'Edit sent message',
-      dialogBodyRewind: 'The conversation will restart from before this message. The edited text will be sent automatically as a new user message. Messages and replies after it will not be carried into the new conversation. The original conversation will be archived and can be restored from the archive.',
-      dialogBodyFirst: 'This is the first-turn message, so there is no earlier history to inherit. A new conversation in the same workspace will be created and the edited text will be sent automatically. The original conversation will be archived and can be restored from the archive.',
-      dialogNote: 'Only the text changes. Files, terminals, and other side effects are not rolled back.',
+      editorLabel: 'Edit message',
       textareaLabel: 'Edit message content',
       cancel: 'Cancel',
-      submit: 'Save and resend',
-      submitting: 'Working…',
+      submit: 'Send',
+      submitting: 'Sending…',
       empty: 'The message cannot be empty.',
       failed: 'Could not edit this message. Try again.',
       runningError: 'This conversation is still generating a reply. Wait for it or stop it first.',
@@ -65,42 +59,55 @@ window.__ModuleLoader__.load({
 }
 .dsh-me-action:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 1px; }
 .dsh-me-action:disabled { opacity: .4; cursor: default; }
-.dsh-me-overlay {
-  position: fixed; inset: 0; z-index: 1200; box-sizing: border-box;
-  display: flex; align-items: center; justify-content: center; padding: 24px;
-  background: var(--dsw-alias-bg-mask-1);
+.dsh-me-inline {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
+  width: 100%; max-width: min(var(--dsh-chat-bubble-max-width, calc(748px * 0.702)), 82%);
+  min-width: 0; padding: 10px 12px 8px;
+  border-radius: var(--dsw-radius-xl); background: var(--dsw-specific-bubble);
+  color: var(--dsw-alias-label-primary);
+  text-align: left; -webkit-user-select: text; user-select: text;
 }
-.dsh-me-dialog {
-  box-sizing: border-box; position: relative; width: min(560px, 100%);
-  max-height: 100%; overflow: auto; padding: 22px 24px 20px;
-  border: 0; border-radius: var(--dsw-radius-panel); background: var(--dsw-alias-bg-layer-2);
-  box-shadow: var(--dsw-elevation-prominent); color: var(--dsw-alias-label-primary);
-  font-size: 14px; line-height: 22px; text-align: left;
+.dsh-me-inline:focus-within {
+  outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 1px;
 }
-.dsh-me-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; }
-.dsh-me-body { margin: 12px 0 0; color: var(--dsw-alias-label-secondary); }
-.dsh-me-note { margin: 8px 0 0; color: var(--dsw-alias-label-tertiary); font-size: 12px; line-height: 18px; }
-.dsh-me-label { display: block; margin: 16px 0 6px; font-size: 12px; font-weight: 500; color: var(--dsw-alias-label-secondary); }
-.dsh-me-textarea {
-  box-sizing: border-box; width: 100%; min-height: 156px; resize: vertical;
-  padding: 10px 12px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 10px;
-  background: transparent; color: var(--dsw-alias-label-primary);
-  font: inherit; font-size: 14px; line-height: 22px;
+.dsh-me-inline-input {
+  box-sizing: border-box; display: block; width: 100%;
+  min-height: 66px; max-height: 240px; margin: 0; padding: 0;
+  border: 0; outline: none; resize: none; overflow-y: auto;
+  background: transparent; color: inherit; font: inherit;
+  font-size: var(--dsh-content-font-size, 14px);
+  line-height: calc(22px + var(--dsh-content-font-delta, 0px));
+  white-space: pre-wrap; word-break: break-word;
+  -webkit-user-select: text; user-select: text;
 }
-.dsh-me-textarea:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 1px; }
-.dsh-me-textarea:disabled { opacity: .65; }
-.dsh-me-error { margin: 10px 0 0; color: var(--dsw-alias-state-error-primary); font-size: 12px; line-height: 18px; }
-.dsh-me-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.dsh-me-inline-input:disabled { opacity: .65; }
+.dsh-me-inline-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+.dsh-me-error { margin: 0; color: var(--dsw-alias-state-error-primary); font-size: 12px; line-height: 18px; }
 .dsh-me-btn {
   box-sizing: border-box; height: 32px; padding: 0 12px; border: 1px solid var(--dsw-alias-border-l2);
   border-radius: var(--dsw-radius-md, 8px); background: transparent; color: var(--dsw-alias-label-primary);
-  font: inherit; cursor: pointer;
+  font: inherit; white-space: nowrap; cursor: pointer;
 }
 .dsh-me-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
 .dsh-me-btn:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 2px; }
 .dsh-me-btn:disabled { opacity: .55; cursor: default; }
 .dsh-me-primary:not(:disabled) { border-color: transparent; background: var(--dsw-alias-label-primary); color: var(--dsw-alias-bg-layer-2); }
-@media (prefers-reduced-motion: reduce) { .dsh-me-dialog { animation: none; } }
+
+/* Replace only the user message that owns an inline editor. The editor lives in
+   the existing user-actions slot, so the row stays in normal chat flow. */
+[data-chat-flow-kind="user"]:has([data-dsh-me-inline]) :has(> [data-message-bubble]),
+[data-chat-flow-kind="user"]:has([data-dsh-me-inline]) [data-message-bubble] {
+  display: none !important;
+}
+[data-chat-flow-kind="user"]:has([data-dsh-me-inline]) [data-clock="start"] {
+  display: flex; align-items: stretch; justify-content: flex-end;
+  width: 100%; height: auto !important; gap: 0; opacity: 1 !important;
+}
+[data-chat-flow-kind="user"]:has([data-dsh-me-inline]) [data-clock="start"] > :not([data-slot="conversation.chat.user-actions"]),
+[data-chat-flow-kind="user"]:has([data-dsh-me-inline]) [data-slot="conversation.chat.user-actions"] > :not(:has([data-dsh-me-inline])) {
+  display: none !important;
+}
 `
 
     function errorText(result, t) {
@@ -120,28 +127,28 @@ window.__ModuleLoader__.load({
         return ctx.connection.rpc.call(CHANNEL, endpoint, payload, signal)
       }
 
-      // ---- edit dialog state ------------------------------------------------
+      // ---- inline edit state ------------------------------------------------
 
-      let dialog = null
+      let editor = null
       let serial = 0
-      const dialogListeners = new Set()
+      const editorListeners = new Set()
 
-      function subscribeDialog(listener) {
-        dialogListeners.add(listener)
-        return () => { dialogListeners.delete(listener) }
+      function subscribeEditor(listener) {
+        editorListeners.add(listener)
+        return () => { editorListeners.delete(listener) }
       }
-      function getDialog() { return dialog }
-      function setDialog(next) {
-        dialog = next
-        for (const listener of [...dialogListeners]) {
+      function getEditor() { return editor }
+      function setEditor(next) {
+        editor = next
+        for (const listener of [...editorListeners]) {
           try { listener() } catch { /* keep the state usable */ }
         }
       }
-      function openDialog(sessionId, messageId, text, firstTurn) {
-        setDialog({ sessionId, messageId, text, firstTurn: firstTurn === true, busy: false, error: null, serial: ++serial })
+      function openEditor(sessionId, messageId, text) {
+        setEditor({ sessionId, messageId, text, busy: false, error: null, serial: ++serial })
       }
-      function closeDialog() {
-        if (dialog !== null && !dialog.busy) setDialog(null)
+      function closeEditor() {
+        if (editor !== null && !editor.busy) setEditor(null)
       }
 
       function viewedSessionId() {
@@ -176,28 +183,28 @@ window.__ModuleLoader__.load({
       }
 
       async function confirmEdit(text) {
-        const current = dialog
+        const current = editor
         if (current === null || current.busy) return
         if (text.trim() === '') {
-          setDialog({ ...current, error: t('empty') })
+          setEditor({ ...current, error: t('empty') })
           return
         }
-        setDialog({ ...current, busy: true, error: null })
+        setEditor({ ...current, busy: true, error: null })
         let result
         try {
           result = await call('edit', { sessionId: current.sessionId, messageId: current.messageId, text })
         } catch {
-          if (dialog?.serial === current.serial) setDialog({ ...current, busy: false, error: t('failed') })
+          if (editor?.serial === current.serial) setEditor({ ...current, busy: false, error: t('failed') })
           return
         }
-        if (dialog?.serial !== current.serial) return
+        if (editor?.serial !== current.serial) return
         if (!result || result.ok !== true || !result.value || typeof result.value.newSessionId !== 'string') {
-          setDialog({ ...current, busy: false, error: errorText(result, t) })
+          setEditor({ ...current, busy: false, error: errorText(result, t) })
           return
         }
 
         const childId = result.value.newSessionId
-        setDialog(null)
+        setEditor(null)
 
         if (result.value.sourceArchived === false) {
           try { await ctx.uiWorkspace.archiveSession?.(current.sessionId, { stopActivity: true }) }
@@ -235,6 +242,7 @@ window.__ModuleLoader__.load({
         const origin = useSessions(snapshot => snapshot.byId[sessionId]?.origin)
         const running = useSessions(snapshot => snapshot.byId[sessionId]?.running === true)
         const [info, setInfo] = useState(null)
+        const current = useSyncExternalStore(subscribeEditor, getEditor, getEditor)
 
         useEffect(() => {
           let live = true
@@ -249,21 +257,22 @@ window.__ModuleLoader__.load({
         }, [sessionId, messageId])
 
         if (origin === 'subagent' || origin === 'side' || info === null) return null
+        if (current !== null && current.sessionId === sessionId && current.messageId === messageId) {
+          return h(EditInline, { key: current.serial, entry: current, t: translate })
+        }
         const label = running ? translate('actionUnavailable') : translate('action')
         return h('button', {
           type: 'button', className: 'dsh-me-action', 'aria-label': translate('action'), title: label,
           disabled: running, 'data-message-edit-action': '',
-          onClick: () => { if (!running) openDialog(sessionId, messageId, info.text, info.firstTurn) },
+          onClick: () => { if (!running) openEditor(sessionId, messageId, info.text) },
         }, h(EditIcon))
       }
 
-      // ---- modal dialog ----------------------------------------------------
+      // ---- inline editor ---------------------------------------------------
 
-      function EditDialog({ entry, t: translate }) {
+      function EditInline({ entry, t: translate }) {
         const [text, setText] = useState(entry.text)
         const textareaRef = useRef(null)
-        const titleId = useId()
-        const descriptionId = useId()
         const errorId = useId()
 
         useEffect(() => {
@@ -275,28 +284,32 @@ window.__ModuleLoader__.load({
         }, [])
 
         useEffect(() => {
+          const textarea = textareaRef.current
+          if (textarea === null) return
+          textarea.style.height = 'auto'
+          textarea.style.height = `${Math.min(240, Math.max(66, textarea.scrollHeight))}px`
+        }, [text])
+
+        useEffect(() => {
           function onKeyDown(event) {
             if (event.key === 'Escape' && !entry.busy) {
               event.preventDefault()
-              closeDialog()
+              closeEditor()
             }
           }
           document.addEventListener('keydown', onKeyDown)
           return () => document.removeEventListener('keydown', onKeyDown)
         }, [entry.busy, entry.serial])
 
-        const body = entry.firstTurn ? translate('dialogBodyFirst') : translate('dialogBodyRewind')
-        const dialog = h('div', {
-          className: 'dsh-me-dialog', role: 'alertdialog', 'aria-modal': 'true',
-          'aria-labelledby': titleId, 'aria-describedby': descriptionId,
+        return h('div', {
+          className: 'dsh-me-inline', 'data-dsh-me-inline': '',
+          role: 'group', 'aria-label': translate('editorLabel'),
+          'aria-busy': entry.busy ? true : undefined,
         },
-        h('h2', { className: 'dsh-me-title', id: titleId }, translate('dialogTitle')),
-        h('p', { className: 'dsh-me-body', id: descriptionId }, body),
-        h('p', { className: 'dsh-me-note' }, translate('dialogNote')),
-        h('label', { className: 'dsh-me-label', htmlFor: `${titleId}-textarea` }, translate('textareaLabel')),
         h('textarea', {
-          ref: textareaRef, id: `${titleId}-textarea`, className: 'dsh-me-textarea',
-          value: text, disabled: entry.busy, rows: 7, spellCheck: false,
+          ref: textareaRef, className: 'dsh-me-inline-input',
+          value: text, disabled: entry.busy, rows: 1, spellCheck: false,
+          'aria-label': translate('textareaLabel'),
           'aria-invalid': entry.error === null ? undefined : true,
           'aria-describedby': entry.error === null ? undefined : errorId,
           onChange: event => { setText(event.target.value) },
@@ -308,27 +321,20 @@ window.__ModuleLoader__.load({
           },
         }),
         entry.error === null ? null : h('p', { className: 'dsh-me-error', role: 'alert', id: errorId }, entry.error),
-        h('div', { className: 'dsh-me-actions' },
+        h('div', { className: 'dsh-me-inline-buttons' },
           h('button', {
             type: 'button', className: 'dsh-me-btn', disabled: entry.busy,
-            onClick: () => { closeDialog() },
+            onClick: () => { closeEditor() },
           }, translate('cancel')),
           h('button', {
-            type: 'button', className: 'dsh-me-btn dsh-me-primary', disabled: entry.busy || text.trim() === '',
+            type: 'button', className: 'dsh-me-btn dsh-me-primary',
+            disabled: entry.busy || text.trim() === '',
             onClick: () => { void confirmEdit(text) },
           }, entry.busy ? translate('submitting') : translate('submit'))))
-
-        return h('div', {
-          className: 'dsh-me-overlay',
-          onMouseDown: event => { if (event.target === event.currentTarget) closeDialog() },
-        }, dialog)
       }
 
-      function EditOverlay({ t: translate }) {
-        const entry = useSyncExternalStore(subscribeDialog, getDialog, getDialog)
-        return h(React.Fragment, null,
-          h('style', null, CSS),
-          entry === null ? null : h(EditDialog, { key: entry.serial, entry, t: translate }))
+      function EditStyles() {
+        return h('style', null, CSS)
       }
 
       // ---- slots -----------------------------------------------------------
@@ -338,8 +344,8 @@ window.__ModuleLoader__.load({
       }, EditAction))
 
       ctx.slots.inject('shell.overlay', () => ctx.slots.register({
-        name: 'shell.overlay', id: 'message-edit-overlay', locale: NS,
-      }, EditOverlay))
+        name: 'shell.overlay', id: 'message-edit-style', locale: NS,
+      }, EditStyles))
     }
 
     return {

@@ -60,7 +60,7 @@ Assistant 正常完成一轮回复后，如果输入框为空，会显示一条�
 
 ### Message Edit
 
-在已发送的纯文本用户消息操作区提供「编辑消息」。确认后从该消息所在 Turn 之前的已完成历史 fork 一个 `origin: rewind` 的新会话，自动发送编辑后的文本并重新生成，归档原会话；第一轮消息则新建同工作区会话。Assistant/系统/工具消息、带附件消息和运行中的会话不提供编辑。详见 [`message-edit/README.md`](message-edit/README.md)。
+在已发送的纯文本用户消息操作区提供「编辑消息」。点击后该消息在原位切换为内联编辑框，发送后从该消息所在 Turn 之前的已完成历史 fork 一个 `origin: rewind` 的新会话，自动发送编辑后的文本并重新生成，归档原会话；第一轮消息则新建同工作区会话。Assistant/系统/工具消息、带附件消息和运行中的会话不提供编辑。详见 [`message-edit/README.md`](message-edit/README.md)。
 
 ## 数据与费用
 

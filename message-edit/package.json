@@ -1,6 +1,6 @@
 {
   "name": "@zhaofushuang/dsh-message-edit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "ccyCoder01",
   "license": "MIT",
   "description": "Edit a sent user message: rewind before its Turn in a new Session, automatically send the edited text, and archive the source.",
