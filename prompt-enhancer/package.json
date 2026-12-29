@@ -1,6 +1,6 @@
 {
   "name": "@zhaofushuang/dsh-prompt-enhancer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "ccyCoder01",
   "license": "MIT",
   "description": "A context-aware coding prompt enhancer for the DeepSeek Harness composer.",

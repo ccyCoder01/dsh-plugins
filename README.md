@@ -48,7 +48,7 @@ Do not install this repository root directly; each of the subdirectories is a se
 
 ### Prompt Enhancer
 
-输入框右侧的「增强提示词」按钮，会用当前会话模型把草稿改写成更清晰的 coding 提示词。上下文主要包括当前草稿、当前会话可见对话、工作区路径、Git 分支和未提交文件名；不会读取仓库文件正文和附件正文。详见 [`prompt-enhancer/README.md`](prompt-enhancer/README.md)。
+输入框右侧的「增强提示词」按钮，会用当前会话模型整理草稿：默认轻量，已清楚时可原样返回；只有草稿明确要求更详细/完整时才详细补全。上下文主要包括当前草稿、当前会话可见对话、工作区路径、Git 分支和未提交文件名；不会读取仓库文件正文和附件正文。详见 [`prompt-enhancer/README.md`](prompt-enhancer/README.md)。
 
 ### Session Delete
 
