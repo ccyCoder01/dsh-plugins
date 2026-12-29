@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Prompt enhancer",
-    "description": "Adds a ✨ button left of the composer model selector. With a draft present, click it to rewrite the text into a clearer coding prompt using the session's selected model, the last ~8 conversation messages, and workspace name/path, git branch and changed file names. Slash commands, @ references and quotes are kept intact. Click ↶ to restore the original; manual edits discard it. Attachments stay but their contents are not read. Each click makes one extra model request; failures are silent."
+    "description": "Adds a ✨ button left of the composer model selector. With a draft present, click it to organize the text using the session's selected model, the last ~8 conversation messages, and workspace name/path, git branch and changed file names. It starts with a light edit and can return clear drafts unchanged; it only adds detail when the draft explicitly asks for it. Slash commands, @ references and quotes are kept intact. Click ↶ to restore the original; manual edits discard it. Attachments stay but their contents are not read. Each click makes one extra model request; failures are silent."
   }
 }
