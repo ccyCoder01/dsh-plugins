@@ -145,6 +145,7 @@ window.__ModuleLoader__.load({
         }
       }
       function openEditor(sessionId, messageId, text) {
+        if (editor?.busy) return
         setEditor({ sessionId, messageId, text, busy: false, error: null, serial: ++serial })
       }
       function closeEditor() {
@@ -292,7 +293,7 @@ window.__ModuleLoader__.load({
 
         useEffect(() => {
           function onKeyDown(event) {
-            if (event.key === 'Escape' && !entry.busy) {
+            if (event.key === 'Escape' && !entry.busy && !event.isComposing) {
               event.preventDefault()
               closeEditor()
             }
